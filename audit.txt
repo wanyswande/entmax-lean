@@ -1,0 +1,45 @@
+Entmax.coefficient_positive {k : ℕ} (hk : 1 ≤ k) (p : ℝ) (hp0 : 0 < p) (hp : ↑k - 1 ≤ p) (b : Entmax.Vec k)
+  (hb : ∀ (i : Entmax.Idx k), 0 < b i) :
+  0 < (PowerSeries.coeff k) ((∏ i, Entmax.factor p (b i)) * (Entmax.den p b (Entmax.weights p b))⁻¹ ^ (k + 1))
+'Entmax.coefficient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.real_mass_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.full_mixed_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.cut_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.last_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Entmax.contrast_nonneg {k : ℕ} {u : Entmax.Space k} {r : ℝ} (hk : 1 ≤ k) (hr : ↑k ≤ r) (hu : 0 < u.1) (i : Entmax.Idx k)
+  (d : Entmax.Vec k) (hd : ∀ (i : Entmax.Idx k), 0 ≤ d i) (l : List (Entmax.Idx k)) (hn : l.Nodup) (hi : i ∉ l)
+  (ha : insert i l.toFinset = Finset.univ) : 0 ≤ Entmax.contrast d l (Entmax.prob r i) u
+'Entmax.contrast_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.has_gap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entmax.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Entmax.strictMax : {n : ℕ} → (Fin n → ℝ) → Fin n → Set (Fin n → ℝ) :=
+fun {n} u i => {e | ∀ (j : Fin n), j ≠ i → u j + e j < u i + e i}
+def Entmax.weakMax : {n : ℕ} → (Fin n → ℝ) → Fin n → Set (Fin n → ℝ) :=
+fun {n} u i => {e | ∀ (j : Fin n), u j + e j ≤ u i + e i}
+def Entmax.ExactNoise : ℕ → ℝ → Prop :=
+fun n r =>
+  ∃ μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      ∀ (u : Fin n → ℝ),
+        ∃ τ,
+          ∑ i, max (u i - τ) 0 ^ r = 1 ∧
+            ∀ (i : Fin n),
+              μ.real (Entmax.strictMax u i) = max (u i - τ) 0 ^ r ∧ μ.real (Entmax.weakMax u i) = max (u i - τ) 0 ^ r
+def Entmax.TieBounds : ℕ → ℝ → Prop :=
+fun n r =>
+  ∃ μ,
+    MeasureTheory.IsProbabilityMeasure μ ∧
+      ∀ (u : Fin n → ℝ),
+        ∃ τ,
+          ∑ i, max (u i - τ) 0 ^ r = 1 ∧
+            ∀ (i : Fin n),
+              μ.real (Entmax.strictMax u i) ≤ max (u i - τ) 0 ^ r ∧ max (u i - τ) 0 ^ r ≤ μ.real (Entmax.weakMax u i)
+Entmax.entmax_iff {r : ℝ} {n : ℕ} (hn : 1 ≤ n) (hr : 1 ≤ r) : Entmax.ExactNoise n r ↔ n ≤ ⌊r⌋₊ + 2
+'Entmax.entmax_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Entmax.entmax_ties_iff {r : ℝ} {n : ℕ} (hn : 1 ≤ n) (hr : 1 ≤ r) : Entmax.TieBounds n r ↔ n ≤ ⌊r⌋₊ + 2
+'Entmax.entmax_ties_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

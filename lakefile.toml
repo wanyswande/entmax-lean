@@ -1,0 +1,11 @@
+name = "entmax"
+version = "0.1.0"
+defaultTargets = ["Entmax"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Entmax"
